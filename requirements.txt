@@ -1,0 +1,6 @@
+autogluon.timeseries==1.5.0
+numpy==2.3.5
+pandas==2.3.3
+polars==2.2.0
+pyyaml==6.0.4
+torch==2.6.0

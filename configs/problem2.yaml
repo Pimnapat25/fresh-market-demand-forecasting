@@ -1,0 +1,57 @@
+# Problem 2: same task on a second product group, 21-day daily horizon.
+seed: 123
+
+paths:
+  history: data/problem2/history.parquet
+  test: data/problem2/test.csv
+  calendar: data/calendar.parquet
+  output_dir: outputs/problem2
+
+columns:
+  customer: customer_id
+  product: product_id
+  date: order_date
+  target: order_weight
+  calendar_date: date
+
+prep:
+  strip_leading_zeros: true
+  pair_filter: products     # keep every customer's history for products that appear in the test file
+  daily_agg: median
+  zero_fill_start: global   # every series runs from the first to the last date in the history
+  static_columns: []
+
+features:
+  event_columns: [holiday]
+  event_kernel: none        # holiday stays a 0/1 flag
+  kernel_half_width: 15
+  cyclical_calendar: true
+  known_covariates: [holiday, day_sin, day_cos, weekday_sin, weekday_cos, weekday]
+
+model:
+  prediction_length: 21
+  eval_metric: MAE
+  freq: D
+  time_limit: 36000
+  enable_ensemble: false
+  hyperparameters:
+    Chronos:
+      - model_path: autogluon/chronos-bolt-base
+        covariate_regressor: CAT
+        target_scaler: standard
+        ag_args: {name_suffix: WithRegressor}
+
+postprocess:
+  zero_below: null
+  min_ratio: null
+
+dry_run:
+  n_series: 20
+  n_days: 120
+  prediction_length: 7
+  time_limit: 60
+  output_dir: outputs/dry_run/problem2
+  hyperparameters:
+    Naive: {}
+    SeasonalNaive: {}
+    DirectTabular: {}

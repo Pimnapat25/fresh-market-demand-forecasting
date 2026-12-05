@@ -1,0 +1,64 @@
+# Problem 1: one series per (customer, product) pair, 21-day daily horizon.
+seed: 123
+
+paths:
+  history: data/problem1/history.parquet
+  test: data/problem1/test.csv
+  calendar: data/calendar.parquet
+  output_dir: outputs/problem1
+
+# Raw column names in the organizer files (see data/README.md).
+columns:
+  customer: customer_id
+  product: product_id
+  date: order_date
+  target: order_weight
+  calendar_date: date
+
+prep:
+  strip_leading_zeros: true
+  pair_filter: pairs        # keep only (customer, product) pairs that appear in the test file
+  daily_agg: mean           # AutoGluon resampled duplicate days with the mean in the original run
+  zero_fill_start: first    # each series starts at its first order and is zero-filled to the last date
+  static_columns: [warehouse_id, price_class, product_group_a, product_group_b, product_model, weight_unit]
+
+features:
+  event_columns: [general_event, chinese_event, holiday, buddhist_event]
+  event_kernel: signed      # signed | triangular | none
+  kernel_half_width: 15
+  cyclical_calendar: false
+  known_covariates: [general_event, chinese_event, holiday, buddhist_event]
+
+model:
+  prediction_length: 21
+  eval_metric: MAE
+  freq: D
+  time_limit: null
+  enable_ensemble: true
+  hyperparameters:
+    Chronos:
+      - model_path: autogluon/chronos-bolt-base
+        covariate_regressor: CAT
+        target_scaler: standard
+        fine_tune: true
+        ag_args: {name_suffix: WithRegressor}
+    TemporalFusionTransformer: {}
+    PatchTST: {}
+    DeepAR: {}
+    WaveNet: {}
+    DirectTabular: {}
+
+postprocess:
+  zero_below: 1.0           # predictions under 1 unit become 0
+  min_ratio: 0.75           # predictions <= 0.75 x the item's smallest past order become 0
+
+dry_run:
+  n_series: 20
+  n_days: 120
+  prediction_length: 7
+  time_limit: 60
+  output_dir: outputs/dry_run/problem1
+  hyperparameters:
+    Naive: {}
+    SeasonalNaive: {}
+    DirectTabular: {}
