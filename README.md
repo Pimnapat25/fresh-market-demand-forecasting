@@ -17,7 +17,7 @@ The organizer provided order history per (customer, product) pair, a test file l
 
 ## Baseline
 
-DirectTabular from the same Problem 1 run: AutoGluon's tabular model (LightGBM on lag and calendar features), validated on the same window. A rule-based baseline (order on the same date last year, as-of lookup) is in `src/demand_fc/baseline.py`. No MAE was logged for it: [TODO: rule-based baseline MAE].
+DirectTabular from the same Problem 1 run: AutoGluon's tabular model (LightGBM on lag and calendar features), validated on the same window. A rule-based baseline (order on the same date last year, as-of lookup) is in `src/demand_fc/baseline.py`. No MAE was logged for it.
 
 ## Method
 
@@ -44,8 +44,7 @@ MAE in order-weight units, lower is better. These are validation scores from the
 | metric | test set | baseline | mine |
 |---|---|---|---|
 | MAE | Problem 1, last 21 days per series (246,344 series) | **18.9786** (DirectTabular) | **12.4878** (weighted ensemble) |
-| MAE | Problem 2, 21-day validation window (32,768 series) | [TODO: baseline MAE] | **0.8554** (Chronos-Bolt-Base + CatBoost regressor) |
-| competition score | hidden test set | - | [TODO: leaderboard score] |
+| MAE | Problem 2, 21-day validation window (32,768 series) | not logged | **0.8554** (Chronos-Bolt-Base + CatBoost regressor) |
 
 Problem 1, every model on the same validation window:
 
