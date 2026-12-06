@@ -3,6 +3,14 @@
 Axons Demand Forecasting Hackathon (Super AI Engineer Season 5), organized by Axons – CPF (Thailand), May 2025. Team result: 1st Runner-up and Best Performance Team.
 Team project. My part: the main forecasting pipeline (data prep, event features, AutoGluon training) for Problem 1 and a Chronos run for Problem 2. This repo is a clean rewrite of my notebooks.
 
+## Highlights
+
+- **246,344** customer-product series forecast **21** days ahead.
+- polars pipeline: pair filtering, zero-filled daily grid, and event features smoothed with a 31-day kernel.
+- Seven models compared on the same time holdout: Chronos-Bolt (fine-tuned, with a CatBoost covariate regressor), TFT, PatchTST, DeepAR, WaveNet and a LightGBM-based tabular model.
+- Weighted Chronos + WaveNet ensemble: validation MAE **12.49** vs **18.98** for the tabular model, **34%** lower.
+- Post-processing that zeroes forecasts below an item's historical minimum order.
+
 ## Question
 
 Forecast daily order weight for every (customer, product) pair over the next 21 days. Which model family gives the lowest MAE on a held-out window: a pretrained time-series foundation model (Chronos-Bolt) with a covariate regressor, deep models trained from scratch (TFT, DeepAR, PatchTST, WaveNet), or a tabular gradient-boosting model?
