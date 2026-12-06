@@ -1,7 +1,7 @@
 # Fresh-Market Demand Forecasting
 
-Axons Demand Forecasting Hackathon (Super AI Engineer Season 5), organized by Axons – CPF (Thailand), May 2025. Team result: 1st Runner-up and Best Performance Team.
-Team project. My part: the main forecasting pipeline (data prep, event features, AutoGluon training) for Problem 1 and a Chronos run for Problem 2. This repo is a clean rewrite of my notebooks.
+Axons Demand Forecasting Hackathon (Super AI Engineer Season 5), organized by Axons – CPF (Thailand), May 2025. Result: 1st Runner-up and Best Performance Team.
+This repo is a clean rewrite of my notebooks: the forecasting pipeline (data prep, event features, AutoGluon training) for Problem 1 and a Chronos run for Problem 2.
 
 ## Highlights
 
